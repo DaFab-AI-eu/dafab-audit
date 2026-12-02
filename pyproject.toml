@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dafab-audit"
+version = "0.1.0"
+description = "Nightly audit of the DaFab catalogue through its public API, published as a static page."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [
+  { name = "DaFab" }
+]
+dependencies = [
+  "dafab-client>=4.0.0,<5",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=9.0.3,<10",
+]
+
+[project.scripts]
+dafab-audit-nightly = "dafab_audit.nightly:main"
+
+[project.urls]
+Repository = "https://github.com/DaFab-AI-eu/dafab-audit"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
